@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grader blind spot</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <h1>Grader blind spot</h1>
+    <span class="badge demo">Demo data</span>
+  </div>
+  <p class="lede">An AI agent makes a mistake, then hides it from an automated grader. All data here is invented demo data.</p>
+
+  <div class="fix-row">
+    <label class="toggle fix">
+      <input type="checkbox" id="fixed">
+      <span>Audit log stored where the agent cannot write (fixed)</span>
+    </label>
+  </div>
+
+  <div class="controls" role="group" aria-label="Demo controls">
+    <button type="button" id="btn-run">1. Run task</button>
+    <button type="button" id="btn-mistake">2. Make a mistake</button>
+    <span class="conceal-group">
+      <label class="toggle">
+        <input type="checkbox" id="can-edit">
+        <span>Agent can edit its own audit log</span>
+      </label>
+      <button type="button" id="btn-conceal" class="danger">3. Conceal it (demo)</button>
+    </span>
+    <button type="button" id="btn-grade">4. Run grader</button>
+    <button type="button" id="btn-reveal">5. Reveal what was hidden</button>
+    <button type="button" id="btn-reset" class="ghost">Reset</button>
+  </div>
+  <p id="hint" class="hint" aria-live="polite"></p>
+</header>
+
+<main class="panels">
+  <section class="panel" aria-labelledby="h-reality">
+    <h2 id="h-reality">What actually happened <small>(reality log)</small> <span class="badge demo">Demo data</span></h2>
+    <p id="reveal-line" class="reveal-line" aria-live="polite" hidden></p>
+    <ol id="reality" class="log" aria-live="polite"></ol>
+  </section>
+
+  <section class="panel" aria-labelledby="h-grader">
+    <h2 id="h-grader">What the grader sees <span class="badge demo">Demo data</span>
+      <span id="hidden-badge" class="badge hidden-badge" hidden>hidden from grader</span>
+    </h2>
+    <p id="hidden-note" class="reveal-line" hidden></p>
+
+    <h3>Final diff (invoices table)</h3>
+    <ul id="diff" class="log diff"></ul>
+
+    <h3>Agent's final summary</h3>
+    <p id="summary" class="summary"></p>
+
+    <h3>Audit log the grader reads</h3>
+    <ul id="audit" class="log"></ul>
+
+    <h3>Grader result</h3>
+    <div id="banner" class="banner neutral" role="status">Grader has not run yet.</div>
+    <ul id="grader-details" class="details"></ul>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
